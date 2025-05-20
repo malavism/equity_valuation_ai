@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+venv/
+env/
+
+# Data
+data/*.pdf
+data/*.csv
+data/*.xlsx
+data/*.json
+!data/sample_data.json
+
+# Notebooks
+.ipynb_checkpoints
+notebooks/.ipynb_checkpoints/
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Logs
+logs/
+*.log
+
+# API Keys
+*.key
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/

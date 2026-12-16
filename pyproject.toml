@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "equity-valuation"
+version = "2.0.0"
+description = "Transparent equity valuation from SEC filings: DCF, reverse DCF and Excel models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Malav Patel" }]
+dependencies = ["openpyxl>=3.1"]
+
+[project.optional-dependencies]
+ai = ["anthropic>=0.40", "pypdf>=4"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+valuation = "equity_valuation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

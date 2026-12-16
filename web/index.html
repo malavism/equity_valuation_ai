@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the price assumes: equity valuation from SEC filings</title>
+<meta name="claude:search" content="Interactive equity valuation tool. Pick one of 23 US companies to see the revenue growth its share price assumes, then move growth, margin and discount rate sliders to build a discounted cash flow case. Shows a reverse DCF, sensitivity grid, simulation, enterprise value bridge and a test of the forecast rule, using SEC filing data.">
+<meta name="description" content="See the growth a share price assumes, then test your own case. Discounted cash flow valuation built from SEC filings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <label for="company">Company</label>
+    <select id="company"></select>
+    <nav><a href="#method">Method</a><a class="repo" href="https://github.com/malavism/equity_valuation_ai">Source code</a></nav>
+  </div>
+</header>
+<main>
+  <section class="hero"><div class="wrap">
+    <h1 id="headline">Loading company filings</h1>
+    <p id="subline" class="lead"></p>
+    <div class="split">
+      <figure>
+        <figcaption>Revenue, USD billions: reported, your case, and what the share price needs</figcaption>
+        <div id="chart" class="chart"></div>
+      </figure>
+      <form id="controls" aria-label="Your case">
+        <h2>Your case</h2>
+        <div id="sliders"></div>
+        <details><summary>More assumptions</summary><div id="more"></div></details>
+        <button type="button" id="reset">Reset to filing defaults</button>
+      </form>
+    </div>
+    <dl id="figures" class="figures" aria-live="polite"></dl>
+  </div></section>
+
+  <section><div class="wrap two">
+    <div>
+      <h2>From cash flows to a share</h2>
+      <table id="bridge"></table>
+      <p class="note" id="terminal"></p>
+    </div>
+    <div>
+      <h2>Range of values</h2>
+      <p id="rangeText"></p>
+      <div id="histogram" class="chart small"></div>
+      <p class="note">2,000 simulations that vary growth, final margin, WACC and terminal growth. It shows how much the answer depends on these inputs, not where the share price will go.</p>
+    </div>
+  </div></section>
+
+  <section class="tint"><div class="wrap">
+    <h2>Value per share by discount rate and terminal growth</h2>
+    <p>Blue cells are above the share price and red cells are below it.</p>
+    <div class="scroll"><table id="grid" class="grid"></table></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Ten-year forecast</h2>
+    <p>USD millions. Growth, margin and capital spending move in straight lines from today's level to the final year.</p>
+    <div class="scroll"><table id="forecast" class="numbers"></table></div>
+    <p><a id="excel" download>Download the Excel model</a> <span id="excelNote" class="note">with live formulas and the filing defaults</span></p>
+  </div></section>
+
+  <section class="tint"><div class="wrap two">
+    <div>
+      <h2>Does the growth rule work?</h2>
+      <p id="backtestText"></p>
+      <table id="backtest" class="numbers"></table>
+      <p class="note">Median miss between forecast and reported revenue. The companies are today's large US names, so past growth looks better than it would for a random sample.</p>
+    </div>
+    <div>
+      <h2>Reported history</h2>
+      <div class="scroll"><table id="history" class="numbers"></table></div>
+      <p class="note" id="source"></p>
+    </div>
+  </div></section>
+
+  <section id="method"><div class="wrap method">
+    <h2>Method and limits</h2>
+    <div class="two">
+      <div>
+        <h3>Reading the price backwards</h3>
+        <p>The model solves for the first-year revenue growth that makes its value equal the share price, holding every other input in your case fixed. Change the margin or discount rate and the growth the price needs changes too.</p>
+        <h3>Growth has to be paid for</h3>
+        <p>Terminal growth requires reinvestment equal to growth divided by the return on new capital. Raising terminal growth therefore adds value only when that return beats the discount rate.</p>
+        <h3>Discount rate</h3>
+        <p id="waccText"></p>
+      </div>
+      <div>
+        <h3>What to be careful about</h3>
+        <ul>
+          <li>The defaults are mechanical starting points, not a view on any company.</li>
+          <li>Margins hold at the trailing level unless you move them.</li>
+          <li>Stock compensation is treated as a real cost and is not added back.</li>
+          <li>Depreciation stays a fixed share of revenue, which flatters companies now in a spending surge.</li>
+          <li>Operating leases are not counted as debt.</li>
+          <li>Value is stated at the last balance sheet date, not rolled forward to today.</li>
+          <li>Banks, insurers and property trusts are excluded because this method does not suit them.</li>
+        </ul>
+        <div id="notes"></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap"><p id="updated"></p><p>Built by Malav Patel. For education and portfolio use. This is not investment advice.</p></div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

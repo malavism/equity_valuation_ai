@@ -77,3 +77,16 @@ def test_published_company_is_plausible(ticker):
     assert 0.7 < t["revenue"] / c["history"][-1]["revenue"] < 2.0
     assert -0.1 < recent_growth(c) < 1.5
     assert summary(c)["per_share"] > 0
+
+
+@pytest.mark.parametrize(
+    "value, expected",
+    [
+        ("Jane Doe jane@example.com", "Jane Doe jane@example.com"),
+        ("Jane Doe\njane@example.com\n", "Jane Doe jane@example.com"),  # pasted on two lines
+        ("  \n", "equity-valuation-demo"),
+    ],
+)
+def test_user_agent_is_a_valid_header(monkeypatch, value, expected):
+    monkeypatch.setenv("SEC_USER_AGENT", value)
+    assert edgar.user_agent() == expected

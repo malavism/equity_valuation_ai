@@ -99,14 +99,22 @@ def _days(a: str, b: str) -> int:
     return (date.fromisoformat(b) - date.fromisoformat(a)).days
 
 
+def user_agent() -> str:
+    """The SEC asks automated clients to identify themselves: "Name email".
+
+    A secret pasted with a line break (name and email on separate lines, or a
+    trailing newline) is not a valid HTTP header, so whitespace is collapsed.
+    """
+    agent = " ".join(os.getenv("SEC_USER_AGENT", "").split())
+    return agent or "equity-valuation-demo"
+
+
 def fetch_json(path: str, cache_dir: Path | None = None, max_age_hours: float = 12) -> dict:
     """GET a data.sec.gov document, with an optional on-disk cache."""
     cache = cache_dir / path.strip("/").replace("/", "_") if cache_dir else None
     if cache and cache.exists() and time.time() - cache.stat().st_mtime < max_age_hours * 3600:
         return json.loads(cache.read_text())
-    # The SEC asks automated clients to identify themselves.
-    agent = os.getenv("SEC_USER_AGENT", "equity-valuation-demo")
-    request = urllib.request.Request(BASE + path, headers={"User-Agent": agent})
+    request = urllib.request.Request(BASE + path, headers={"User-Agent": user_agent()})
     with urllib.request.urlopen(request, timeout=60) as response:
         body = response.read()
     if cache:
